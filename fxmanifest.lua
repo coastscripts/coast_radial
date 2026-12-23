@@ -5,7 +5,7 @@ lua54 'yes'
 name 'coast_radial'
 author 'Coast Scripts'
 description 'Radial menu for Qbox, based on qbx_radialmenu'
-version '1.0.0'
+version '1.0.1'
 license 'GPL-3.0'
 
 dependencies {

@@ -1,6 +1,16 @@
 # coast_radial
 
+![Coast Radial](.github/cover.jpg)
+
 Radial menu for Qbox by Coast Scripts. It uses the menu, config and events of [qbx_radialmenu](https://github.com/Qbox-project/qbx_radialmenu) with a new interface.
+
+## Screenshots
+
+| Main menu | Vehicle doors |
+|---|---|
+| ![Main menu](.github/main.jpg) | ![Vehicle doors](.github/vehicle-doors.jpg) |
+| **Interaction** | **Clothing** |
+| ![Interaction](.github/interaction.jpg) | ![Clothing](.github/clothing.jpg) |
 
 ## Installation
 

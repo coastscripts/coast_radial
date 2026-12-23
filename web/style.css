@@ -18,7 +18,7 @@
 
 :root {
   --accent:#7ba8de;
-  --size:min(74vh,96vw);
+  --size:min(max(56vh,460px),94vh,96vw);
   --ease:cubic-bezier(.22,.7,.24,1);
   --flow:cubic-bezier(.3,.1,.2,1);
   --fill:780ms;
