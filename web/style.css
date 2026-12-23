@@ -1,0 +1,104 @@
+@font-face {
+  font-family: 'Manrope Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(./manrope-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Manrope Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(./manrope-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root {
+  --accent:#7ba8de;
+  --size:min(74vh,96vw);
+  --ease:cubic-bezier(.22,.7,.24,1);
+  --flow:cubic-bezier(.3,.1,.2,1);
+  --fill:780ms;
+  --tint:.9;
+}
+* {box-sizing:border-box;user-select:none}
+body {margin:0;overflow:hidden;background:transparent;color:white;font:650 16px 'Manrope Variable',sans-serif}
+[hidden]{display:none!important}
+#overlay {position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle,rgba(12,18,28,.40),rgba(12,18,28,.24) 75%);animation:fade .26s ease both}
+#wheel {width:var(--size);height:var(--size)}
+#dial {display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+#overlay.exit {animation:leave .18s ease both}
+.exit #wheel {animation:shut .18s cubic-bezier(.47,0,.7,.5) both}
+#disc {animation:pop .4s var(--ease) both}
+#needle {transition:transform .6s var(--ease);animation:fade .28s ease both}
+.slice {color:#dfe7f1;transition:transform .55s var(--ease),color .45s ease}
+.slice.active {color:white;transform:translate(var(--x),var(--y))}
+.face {fill:url(#ink)}
+.wash {transform:scale(.34);opacity:0;transition:transform .6s var(--flow),opacity .45s ease}
+.active .wash {transform:scale(1);opacity:var(--tint);transition:transform var(--fill) var(--flow),opacity .5s ease}
+.rim {fill:none;stroke:#cfe0f5;stroke-width:1.1;stroke-opacity:.07;transition:stroke-opacity .5s ease}
+.active .rim {stroke-opacity:.26}
+.glyph {transition:transform .55s var(--ease)}
+.active .glyph {transform:translateY(-2px) scale(1.06)}
+text {text-anchor:middle;fill:currentColor;font-weight:660;letter-spacing:-.4px}
+.fa {fill:currentColor}
+
+#pieces.arrive .surface {animation:bloom .48s var(--ease) var(--lag) backwards}
+#pieces.arrive .content {animation:show .38s var(--ease) calc(var(--lag) + 52ms) backwards}
+#pieces.forward .surface {animation:fold .42s var(--ease) var(--lag) backwards}
+#pieces.reverse .surface {animation:unfold .42s var(--ease) var(--lag) backwards}
+.forward .content,.reverse .content {animation:reveal .36s var(--ease) calc(106ms + var(--lag)) backwards}
+.departing {animation:depart .128s ease-out var(--lag) both}
+.reverse {--in:-1}
+.forward {--in:1}
+#hub .content {animation:hubIn .38s var(--ease) backwards}
+#hub .departing {--lag:0ms}
+#hub .departing + .content {animation-delay:95ms}
+#retiring:not(:empty) {animation:collapse .18s ease-in both}
+#pieces.reshape .surface {animation:expand .38s var(--ease) calc(90ms + var(--lag)) backwards}
+#pieces.reshape .content {animation:show .34s var(--ease) calc(132ms + var(--lag)) backwards}
+@keyframes collapse {to{opacity:0;transform:rotate(-5deg) scale(.79)}}
+@keyframes expand {from{opacity:0;transform:scale(1.13) rotate(4deg)}to{opacity:1;transform:none}}
+.layer {animation:stack .52s var(--ease) var(--pause) backwards}
+
+@keyframes bloom {
+  0% {opacity:0;transform:rotate(-3deg) scale(.86)}
+  68% {opacity:1;transform:none}
+  100% {opacity:1;transform:none}
+}
+@keyframes fold {0%,100%{transform:none}32%{transform:scale(.98) rotate(-.5deg)}72%{transform:scale(1.003)}}
+@keyframes unfold {0%,100%{transform:none}32%{transform:scale(1.016) rotate(.5deg)}72%{transform:scale(.997)}}
+@keyframes show {from{opacity:0;transform:translateY(12px) scale(.72)}to{opacity:1;transform:none}}
+@keyframes reveal {
+  from{opacity:0;transform:translate(calc(var(--in) * var(--ix)),calc(var(--in) * var(--iy))) scale(.68)}
+  65%{opacity:1}
+  to{opacity:1;transform:none}
+}
+@keyframes depart {
+  from{opacity:1}
+  85%{opacity:0}
+  to{opacity:0;transform:translate(calc(var(--in,1) * var(--ox,0px)),calc(var(--in,1) * var(--oy,-22px))) scale(.8)}
+}
+@keyframes hubIn {from{opacity:0;transform:translateY(22px) scale(.73)}to{opacity:1;transform:none}}
+@keyframes stack {from{opacity:0;transform:translateY(-19px)}to{opacity:1;transform:none}}
+@keyframes pop {from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+@keyframes rise {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade {from{opacity:0}to{opacity:1}}
+@keyframes leave {from{opacity:1}to{opacity:0}}
+@keyframes shut {from{transform:none}to{transform:scale(.77)}}
+@media (prefers-reduced-motion: reduce) {*,*::before,*::after {animation-duration:1ms!important;transition-duration:1ms!important;animation-delay:0ms!important;transition-delay:0ms!important}}
+
+#hub {transition:opacity .15s ease, transform .27s var(--ease)}
+#peek {opacity:0;transform:scale(.8);transition:opacity .13s ease, transform .23s var(--ease)}
+.unfolded #hub {opacity:0;transform:scale(.7);transition-delay:.16s}
+.unfolded #peek {opacity:1;transform:none;transition-delay:.27s}
+.unfolded .card {animation:fan .44s var(--ease) .255s both}
+.unfolded .changing .card {animation:none;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}
+.unfolded .changing .sample {animation:show .3s var(--ease) backwards}
+@keyframes fan {
+  from{transform:translateY(4px) scale(.8)}
+  to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}
+}
